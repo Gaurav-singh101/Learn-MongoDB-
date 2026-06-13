@@ -1,0 +1,400 @@
+Mongo DB - ( Database - Collection - Documents )
+there is no any table . At the place of table there is Collection
+huge database collection and easily add more functionality . 
+
+
+1. ctrl - l  ( clear all)
+
+
+2. Show dbs  ( All database show)
+
+
+3. use latest_db (if database exist then use it otherwise create new database - (use is keyword))
+
+
+4. after above line commond enter in latest_db , for creating a collection -  db.students
+
+
+5. db.students.insertOne() - (for creating document)
+   ex - db.students.insertOne({name:"Ram" , age: 12})
+
+
+6. db.students.find()  - (All documents in the collection)
+
+
+7. db.students.updateOne({name:"Ram"} , {$set:{idcards:{hasPanCard: false ,hasAdharCard: true}}})  
+    - (Ager nayi field exist krti h to change ho jyegi ager nhi h to add ho jyegi using update commond)
+
+
+8. db.students.findOne({name:"Ram"}) - (It will give the all document about Ram)
+
+
+9. {} - Filtter
+
+
+10. db.students.updateMany({} , {$set:{hobbies:['Read' , 'Write']}}) - ( update all document)
+
+
+11. db.students.find({hobbies:'cooking'}) - ( MongoDB will find all the document which hobbies is cooking)
+
+
+12. 	1.    .count() - ( it will give number of documents in that collection)
+	    2.   db.students.find({experience:{ $size:3}})
+
+
+13. Nested document search - (key.key.key())
+    ex - 'idCards.hasPanCard' : true
+
+
+14. CURD - ( Create , Update , Read , Delete )
+       
+	Create - two method 
+		1. insertOne(data , options) 
+		2. insertMany(data , options) - (for insert many we have to use list [] )
+		-> {ordered:false} - Jo document me error aayega uske alawa sare document insert ho jyega .
+
+	Read - two method
+		1. find(filter , options)  - (Sare element print kr dega) ( curser return krta h jisse hm itrate kr skte h ) ( We can use method on curser EX : ( limit(2 or 4 ..)    (Count()  ) 
+		2. findOne(filter , options)  - jo phle gya the usi ka data bahr aayega (Curser return nhi krta hai)
+
+	Update - Three method
+		1. updateOne (filter , data , options)
+		2. updateMany(filter , data , options)
+		3. replaceOne (filter , data , options)
+
+	delete - two method
+		1. deleteOne(filter , options)
+		2. deleteMnay(filter , options)
+
+		db.drop() - (for deletion all the collection of that database)
+		db.<colletionName>.drop() - (for a particular collection)
+
+
+15. $ -  where $ sign is used that is a resurved key - word ( Only mongoDB can understand that keyword)
+
+
+16. Methods - 
+	1. .toArray() - Give all the document in the collection 
+
+	
+17.  db.students.find({} , {name:1})
+
+     db.students.find({} , {name:1 , _id:0})
+
+     db.students.find({"experience.company": "Amazon"}).size()
+
+
+
+18. Datatypes in MongoDB 
+
+- TEXT   
+- BOOLEAN
+- NUMBER  - INTEGER  - 32 BIT
+	      - NUMBERLONG - 64 BIT
+	      - NUMBERDECIMAL 
+- OBJECTID
+- ISODATE
+- TIMESTAMP
+- ARRAY
+- EMB. DOCUMENT
+
+19. Validations - 
+	warn - it will insert element but warn will come 
+	error - it not allow to insert element in collections
+
+
+20. Write Concern specification  -   { w : <value> , j : <boolean> , wtimeout: <number>}
+
+21. Comparision Operators - 
+		
+		$eq - equal   		           $ne - Not equal 
+		$lt - less then  		       $gt - greater then
+		$lte - less then equal to      $gte - greater then equal to
+		$in - in 			           $nin - not in
+
+
+22. Logical Operators - 
+
+		$and - db.students.find({$and:[ { age:{$lt:11}} , {Hobbies:'Walk'} ]}) 	
+		$or  - Use list for condition  
+		$nor                             
+		$not 
+		$nor  
+
+ 
+23. Evaluation Quary Operators - 
+
+		$expr - takes a mongoDB expression as its argument and return result 
+		Ex :-  db.collection.find({
+				$expr :{
+				  $gt :["$field1" , "$field2"]
+					}
+				     })
+
+		$regex -  Use for regular expression ( koi pattern match karana ho string ka to use krte h)    Syntex -   /*<String>/
+
+
+		$text - to use the $text operator , you must create a text index on the field (s) you want to search . A text index allows MongoDB to search for specific words and phrases in the indexed fields and return documents that match the search criteria .
+
+			Ex :- for creating - db.students.createIndex({bio : "text"})
+						
+					    db.products.find({
+						$text:{
+						  $search: "red shirt"
+						}
+					      }) 
+
+
+
+		$mod -    
+
+			Ex :-  db.collection.find({
+						quanitity:{
+						   $mod:[3 , 0]
+						}
+					     })
+
+				Here we use 3 for divider and 0 for remender 
+
+
+24. $elemMtch Operator -   
+		Ex- 
+			db.products.find({ products:{$elemMatch:{quantity:{$gt:15} , 				name:"apple"}}})
+
+    $all Operator -
+	 Ex - db.students.find({Hobbies:{$all:["Walking" , "Reading"]}})
+
+    $size Operator - 
+	Ex - db.students.find({experience:{$size:3}})
+
+
+25. Sort krane ke liye 
+
+    db.teachers.find().sort({ age:<for assecnding 1 and desending -1> })
+
+    db.teachers.find().sort({ age:<for assecnding 1 and desending -1> }).skip(5)  - phle 5 ko skip kr dega 
+
+26.	    $inc - db.students.updateMany({} , {$inc:{age: 2}})
+
+		$min - ( kam krna h ) - db.students.updateOne({name:"Sita"} , {$min : {age: 										23}})
+
+		$max - ( jada krna h ) - db.students.updateOne({name:"Sita"} , {$max : 										{age: 50}})
+
+		$mul - db.students.updateOne({name:"Sita"} , {$mul : {age: 2}})
+
+		$unset - Koi field khtm krne ke liye 
+				
+			Ex - db.students.updateOne({name:"Sita"} , {$unset : {age: 2}})
+
+		$rename - db.students.updateMany({} , { $rename: {age : "Student Age"} })
+
+		$upsert - { upsert : true} it will change the document value if document is not available then it create new document . 
+
+
+27. Array Update - 
+
+		$push - Element add krne ke liye
+            Ex -  db.students.updateOne({name:"Ram"{$push:{experience:{company:"Meta" ,duration: 2}}})
+
+		$pull - Element delete krne ke liye
+
+            Ex - db.students.updateOne({name:"Ram"} , {$pull:{experience:{company:"Meta" , duration:2}}})
+
+		$pop - last add entry delete ho jyegi (1 likhne pr last entry ans -1 likhne pr phli entry delete ho jyegi)
+
+            Ex - db.students.updateOne({name:"Ram"} , {$pop: {experience: 1}})
+
+  
+		$addToSet - jha puch use krte h vha addToSet use krne pr vo field dobara nhi add hogi ager phle se h to , nhi h to add ho jyegi . 
+
+            Ex - db.students.updateOne({name:"Ram"{$addToSet:{experience:{company:"Meta" ,duration: 2}}})
+
+
+
+28. IXSCAN - indexes are stored in B - tree data structure .
+
+            It stores  1. Index keys
+                       2. Pointerr to the documents in the collection 
+  
+    When a quary is executed , mongoDB can use the index to quickly locate the documents that match the quary by searching through the B - tree .
+
+    There are several types of indexes available in mongoDB
+    1. Single field indexes - 
+        db.teacher.createIndex({age:30})
+        db.teacher.dropIndex("age_30")
+
+    2. Compound indexes - 
+
+    3. Text indexes
+
+
+29.     unique true - 
+
+            db.teacher.CreateIndex({name:1} , {unique:true}) - unique true means koi bhi aise 2 bande same nhi ho skte jiske name same ho
+
+
+        partialFilterExpression - 
+
+            db.teacher.CreateIndex({name:1} , {partialFilterExpression:{gender:{$exist: true}}})
+
+30. Multi - key Index  :- A multi key index is an index that can be created on an array field
+
+31. Text Index - (Single text index per collection) (Tokenization and Stemming) (Relevance Score)
+
+	Ex - for creating - db.students.createIndex({bio:"text"})
+		 for searching - db.students.find({$text:{$search: "youtuber"}})
+
+
+32.  Aggregation - It groups the data from multiple documents into a single document based on the specified expression .
+					(Array all the operations)
+
+Syntex  - db.collection.aggregate(pipeline , options)
+
+Ex - db.teachers.aggregate( [{$match: {gender : "male" }}])
+
+
+33 . Bucket  - When you want to categorize into discrete groups basced on specified boundaries . 
+
+Syntex - 4 parameter in this - (groupBy , boundaries , default , output)
+
+{
+	$bucket:{
+		groupBy:"$age",
+		boundaries:[0 , 30 , 40],
+		default:{
+			count:{$sum:1}
+ 		}
+	}
+}
+
+
+34. $lookup Operator - ( use to join ) the lookup is an Aggregation pipeline stage that allows you to perform a left outer join between two collections .
+
+		4 types of join 
+		1. Inner join                   2. Left outer join 
+		3. Right outer join				4. Full outer join
+
+Syntex - 	 {
+				$lookup:{
+					from:"foreignCollection" , 
+					localField:"localField" , 
+					foreignField: "foreignField" , 
+					as : "outputArray or new field name"
+				}
+    		 }
+
+
+
+35. Authentication and Authorisation :- 
+
+Edit the Configuration File: Open the mongod.cfg file (typically located in the MongoDB installation directory) and 
+add or modify the following line:
+
+								security:
+								  authorization: "enabled"
+
+
+db.createUser({
+...   user: "adminUser",
+...   pwd: "password",
+...   roles: [
+...     { role: "userAdminAnyDatabase", db: "admin" },
+...     { role: "dbAdminAnyDatabase", db: "admin" }
+...   ]
+... });
+
+
+
+
+
+36. Replication & sharding :- 
+
+
+	Replication :-  copy the primary node 
+
+	sharding :- divide the data into different device 
+
+	use <database_name>
+	db.createCollection("<collection_name>")
+	sh.sharedCollection("<database_name> . <collection_name>" , {"<sharding_key>" : 1})
+
+
+37. Transaction -  A Transaction is a set of operationsthat are executed as a single , atomic unit .
+
+Transaction provide data consistency by ensuring that either all the operations 
+within the Transaction are committed to the database , or none of them are .
+
+Transaction are designed to provide ACID properties 
+A - Atomicity
+C -  consistency
+I - Isolation
+D - durability 
+
+
+38. MongoDB Atlas - It is a fully managed database platform designed to host and run MongoDB database on the cloud infrastructure .
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
